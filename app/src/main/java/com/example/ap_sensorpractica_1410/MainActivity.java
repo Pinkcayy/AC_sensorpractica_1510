@@ -5,8 +5,10 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.cardview.widget.CardView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,9 +18,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity implements SensorEventListener {
 
-    TextView xCoor, yCoor, zCoor, estado, precision;
+    TextView xCoor, yCoor, zCoor;
+    TextView estadoAccel, precisionAccel;
+    TextView gyroX, gyroY, gyroZ, estadoGyro, precisionGyro;
+    TextView magX, magY, magZ, estadoMag, precisionMag;
+    CardView cardGyro, cardMag;
     SensorManager gestorSensores;
-    Sensor acelerometro;
+    Sensor acelerometro, giroscopio, magnetometro;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,16 +34,49 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         xCoor = findViewById(R.id.xcoor);
         yCoor = findViewById(R.id.ycoor);
         zCoor = findViewById(R.id.zcoor);
-        estado = findViewById(R.id.estado);
-        precision = findViewById(R.id.precision);
+        estadoAccel = findViewById(R.id.estadoAccel);
+        precisionAccel = findViewById(R.id.precisionAccel);
+        
+        // Giroscopio
+        gyroX = findViewById(R.id.gyroX);
+        gyroY = findViewById(R.id.gyroY);
+        gyroZ = findViewById(R.id.gyroZ);
+        estadoGyro = findViewById(R.id.estadoGyro);
+        precisionGyro = findViewById(R.id.precisionGyro);
+        cardGyro = findViewById(R.id.cardGyro);
+        
+        // Magnetómetro
+        magX = findViewById(R.id.magX);
+        magY = findViewById(R.id.magY);
+        magZ = findViewById(R.id.magZ);
+        estadoMag = findViewById(R.id.estadoMag);
+        precisionMag = findViewById(R.id.precisionMag);
+        cardMag = findViewById(R.id.cardMag);
 
         gestorSensores = (SensorManager) getSystemService(SENSOR_SERVICE);
+        
+        // Inicializar sensores
         acelerometro = gestorSensores.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        giroscopio = gestorSensores.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
+        magnetometro = gestorSensores.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
 
+        // Configurar acelerómetro
         if (acelerometro != null) {
-            gestorSensores.registerListener(this, acelerometro, SensorManager.SENSOR_DELAY_NORMAL);
+            gestorSensores.registerListener(this, acelerometro, SensorManager.SENSOR_DELAY_UI);
         } else {
             Toast.makeText(this, "Tu dispositivo no tiene acelerómetro", Toast.LENGTH_LONG).show();
+        }
+        
+        // Configurar giroscopio
+        if (giroscopio == null) {
+            Toast.makeText(this, "Tu dispositivo no tiene giroscopio", Toast.LENGTH_LONG).show();
+            cardGyro.setVisibility(View.GONE);
+        }
+        
+        // Configurar magnetómetro
+        if (magnetometro == null) {
+            Toast.makeText(this, "Tu dispositivo no tiene magnetómetro", Toast.LENGTH_LONG).show();
+            cardMag.setVisibility(View.GONE);
         }
     }
 
@@ -55,11 +94,45 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             // Detectar movimiento
             double magnitud = Math.sqrt(x * x + y * y + z * z);
             if (magnitud > 11) {
-                estado.setText("¡Demasiado movimiento! Cuidado con el terremoto");
+                estadoAccel.setText("¡Demasiado movimiento! Cuidado con el terremoto");
             } else if (magnitud < 9) {
-                estado.setText("¡Estás inclinando mucho el teléfono!");
+                estadoAccel.setText("¡Estás inclinando mucho el teléfono!");
             } else {
-                estado.setText("Todo estable. ¡Buen control de gravedad!");
+                estadoAccel.setText("Todo estable. ¡Buen control de gravedad!");
+            }
+        } else if (event.sensor.getType() == Sensor.TYPE_GYROSCOPE) {
+            float x = event.values[0];
+            float y = event.values[1];
+            float z = event.values[2];
+
+            gyroX.setText(String.format("%.2f", x));
+            gyroY.setText(String.format("%.2f", y));
+            gyroZ.setText(String.format("%.2f", z));
+            
+            // Estado del giroscopio
+            double magnitud = Math.sqrt(x * x + y * y + z * z);
+            if (magnitud > 0.1) {
+                estadoGyro.setText("¡Rotación detectada! El dispositivo está girando");
+            } else {
+                estadoGyro.setText("Sin rotación. Dispositivo estable");
+            }
+        } else if (event.sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) {
+            float x = event.values[0];
+            float y = event.values[1];
+            float z = event.values[2];
+
+            magX.setText(String.format("%.2f", x));
+            magY.setText(String.format("%.2f", y));
+            magZ.setText(String.format("%.2f", z));
+            
+            // Estado del magnetómetro
+            double magnitud = Math.sqrt(x * x + y * y + z * z);
+            if (magnitud > 60) {
+                estadoMag.setText("¡Campo magnético fuerte! Cerca de imanes");
+            } else if (magnitud < 20) {
+                estadoMag.setText("Campo magnético débil. Ambiente limpio");
+            } else {
+                estadoMag.setText("Campo magnético normal. Lectura estable");
             }
         }
     }
@@ -83,13 +156,29 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             default:
                 mensaje = "Estado desconocido.";
         }
-        precision.setText(mensaje);
+        
+        // Actualizar precisión del sensor correspondiente
+        if (sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
+            precisionAccel.setText(mensaje);
+        } else if (sensor.getType() == Sensor.TYPE_GYROSCOPE) {
+            precisionGyro.setText(mensaje);
+        } else if (sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) {
+            precisionMag.setText(mensaje);
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        gestorSensores.registerListener(this, acelerometro, SensorManager.SENSOR_DELAY_NORMAL);
+        if (acelerometro != null) {
+            gestorSensores.registerListener(this, acelerometro, SensorManager.SENSOR_DELAY_UI);
+        }
+        if (giroscopio != null) {
+            gestorSensores.registerListener(this, giroscopio, SensorManager.SENSOR_DELAY_UI);
+        }
+        if (magnetometro != null) {
+            gestorSensores.registerListener(this, magnetometro, SensorManager.SENSOR_DELAY_UI);
+        }
     }
 
     @Override
@@ -97,4 +186,5 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         super.onPause();
         gestorSensores.unregisterListener(this);
     }
+
 }

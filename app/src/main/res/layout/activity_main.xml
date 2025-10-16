@@ -40,7 +40,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/mision_gravedad"
-                    android:textSize="28sp"
+                    android:textSize="24sp"
                     android:textStyle="bold"
                     android:textColor="#00D9FF"
                     android:letterSpacing="0.1" />
@@ -163,10 +163,55 @@
                         android:textColor="#FFFFFF"
                         android:fontFamily="monospace" />
                 </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ESTADO"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFD93D"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/estadoAccel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Iniciando acelerómetro..."
+                    android:textSize="16sp"
+                    android:textStyle="italic"
+                    android:textColor="#E0E0E0"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:background="@drawable/estado_background"
+                    android:layout_marginBottom="12dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PRECISIÓN"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#A78BFA"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/precisionAccel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Calculando precisión..."
+                    android:textSize="16sp"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:background="@drawable/precision_background"
+                    android:textStyle="bold" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
+            android:id="@+id/cardGyro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
@@ -181,31 +226,153 @@
                 android:padding="20dp">
 
                 <TextView
+                    android:id="@+id/tvGyroTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/estado_del_sensor"
+                    android:text="GIROSCOPIO"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#FFD93D"
-                    android:layout_marginBottom="12dp" />
+                    android:textColor="#00D9FF"
+                    android:layout_marginBottom="16dp" />
 
-                <TextView
-                    android:id="@+id/estado"
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/iniciando"
-                    android:textSize="18sp"
+                    android:orientation="horizontal"
+                    android:background="@drawable/coord_background"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/eje_x"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF6B6B" />
+
+                    <TextView
+                        android:id="@+id/gyroX"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@drawable/coord_background"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/eje_y"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#51CF66" />
+
+                    <TextView
+                        android:id="@+id/gyroY"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@drawable/coord_background"
+                    android:padding="12dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/eje_z"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#4DABF7" />
+
+                    <TextView
+                        android:id="@+id/gyroZ"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ESTADO"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFD93D"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/estadoGyro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Iniciando giroscopio..."
+                    android:textSize="16sp"
                     android:textStyle="italic"
                     android:textColor="#E0E0E0"
                     android:gravity="center"
                     android:padding="12dp"
-                    android:background="@drawable/estado_background" />
+                    android:background="@drawable/estado_background"
+                    android:layout_marginBottom="12dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PRECISIÓN"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#A78BFA"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/precisionGyro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Calculando precisión..."
+                    android:textSize="16sp"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:background="@drawable/precision_background"
+                    android:textStyle="bold" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
+            android:id="@+id/cardMag"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:backgroundTint="#1E1E2E"
             android:elevation="6dp"
             android:radius="16dp">
@@ -217,20 +384,140 @@
                 android:padding="20dp">
 
                 <TextView
+                    android:id="@+id/tvMagTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/precision"
+                    android:text="MAGNETÓMETRO"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#A78BFA"
+                    android:textColor="#00D9FF"
+                    android:layout_marginBottom="16dp" />
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@drawable/coord_background"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/eje_x"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF6B6B" />
+
+                    <TextView
+                        android:id="@+id/magX"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@drawable/coord_background"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/eje_y"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#51CF66" />
+
+                    <TextView
+                        android:id="@+id/magY"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@drawable/coord_background"
+                    android:padding="12dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/eje_x"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#4DABF7" />
+
+                    <TextView
+                        android:id="@+id/magZ"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ESTADO"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFD93D"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/estadoMag"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Iniciando magnetómetro..."
+                    android:textSize="16sp"
+                    android:textStyle="italic"
+                    android:textColor="#E0E0E0"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:background="@drawable/estado_background"
                     android:layout_marginBottom="12dp" />
 
                 <TextView
-                    android:id="@+id/precision"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PRECISIÓN"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#A78BFA"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/precisionMag"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/calculando"
-                    android:textSize="18sp"
+                    android:text="Calculando precisión..."
+                    android:textSize="16sp"
                     android:textColor="#FFFFFF"
                     android:gravity="center"
                     android:padding="12dp"
@@ -238,6 +525,7 @@
                     android:textStyle="bold" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
 
     </LinearLayout>
 </ScrollView>
