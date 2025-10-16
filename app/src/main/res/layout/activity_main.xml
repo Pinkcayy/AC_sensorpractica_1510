@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:backgroundTint="#1E1E2E"
+            android:backgroundTint="#16161A"
             android:elevation="8dp"
             android:radius="20dp">
 
@@ -42,7 +42,7 @@
                     android:text="@string/mision_gravedad"
                     android:textSize="24sp"
                     android:textStyle="bold"
-                    android:textColor="#00D9FF"
+                    android:textColor="#FF4D4D"
                     android:letterSpacing="0.1" />
 
                 <TextView
@@ -50,7 +50,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/detector_de_acelerometro"
                     android:textSize="14sp"
-                    android:textColor="#A0A0B0"
+                    android:textColor="#8A8A95"
                     android:layout_marginTop="4dp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -59,7 +59,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:backgroundTint="#1E1E2E"
+            android:backgroundTint="#16161A"
             android:elevation="6dp"
             android:radius="16dp">
 
@@ -75,7 +75,7 @@
                     android:text="@string/coordenadas"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#00D9FF"
+                    android:textColor="#FF4D4D"
                     android:layout_marginBottom="16dp" />
 
                 <LinearLayout
@@ -123,7 +123,7 @@
                         android:text="@string/eje_y"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#51CF66" />
+                        android:textColor="#4DD4A3" />
 
                     <TextView
                         android:id="@+id/ycoor"
@@ -151,7 +151,7 @@
                         android:text="@string/eje_z"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#4DABF7" />
+                        android:textColor="#FF9AA2" />
 
                     <TextView
                         android:id="@+id/zcoor"
@@ -170,7 +170,7 @@
                     android:text="ESTADO"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="#FFD93D"
+                    android:textColor="#FFB02E"
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp" />
 
@@ -193,7 +193,7 @@
                     android:text="PRECISIÓN"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="#A78BFA"
+                    android:textColor="#FF6B6B"
                     android:layout_marginBottom="8dp" />
 
                 <TextView
@@ -215,7 +215,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:backgroundTint="#1E1E2E"
+            android:backgroundTint="#16161A"
             android:elevation="6dp"
             android:radius="16dp">
 
@@ -232,7 +232,7 @@
                     android:text="GIROSCOPIO"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#00D9FF"
+                    android:textColor="#FF4D4D"
                     android:layout_marginBottom="16dp" />
 
 
@@ -281,7 +281,7 @@
                         android:text="@string/eje_y"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#51CF66" />
+                        android:textColor="#4DD4A3" />
 
                     <TextView
                         android:id="@+id/gyroY"
@@ -309,7 +309,7 @@
                         android:text="@string/eje_z"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#4DABF7" />
+                        android:textColor="#FF9AA2" />
 
                     <TextView
                         android:id="@+id/gyroZ"
@@ -328,7 +328,7 @@
                     android:text="ESTADO"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="#FFD93D"
+                    android:textColor="#FFB02E"
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp" />
 
@@ -351,7 +351,7 @@
                     android:text="PRECISIÓN"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="#A78BFA"
+                    android:textColor="#FF6B6B"
                     android:layout_marginBottom="8dp" />
 
                 <TextView
@@ -373,7 +373,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:backgroundTint="#1E1E2E"
+            android:backgroundTint="#16161A"
             android:elevation="6dp"
             android:radius="16dp">
 
@@ -390,7 +390,7 @@
                     android:text="MAGNETÓMETRO"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#00D9FF"
+                    android:textColor="#FF4D4D"
                     android:layout_marginBottom="16dp" />
 
 
@@ -439,7 +439,7 @@
                         android:text="@string/eje_y"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#51CF66" />
+                        android:textColor="#4DD4A3" />
 
                     <TextView
                         android:id="@+id/magY"
@@ -467,7 +467,7 @@
                         android:text="@string/eje_x"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#4DABF7" />
+                        android:textColor="#FF9AA2" />
 
                     <TextView
                         android:id="@+id/magZ"
@@ -486,7 +486,7 @@
                     android:text="ESTADO"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="#FFD93D"
+                    android:textColor="#FFB02E"
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp" />
 
@@ -509,7 +509,7 @@
                     android:text="PRECISIÓN"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="#A78BFA"
+                    android:textColor="#FF6B6B"
                     android:layout_marginBottom="8dp" />
 
                 <TextView
